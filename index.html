@@ -37,11 +37,24 @@
         .animate-result {
             animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        /* Efek gaya plat nomor Indonesia */
-        .plate-display {
-            font-family: 'Inter', sans-serif;
-            letter-spacing: 0.08em;
-            box-shadow: inset 0 0 0 3px #1e293b, 0 4px 10px rgba(0, 0, 0, 0.12);
+        /* Animasi teks berjalan (marquee) tanpa jeda kosong */
+        @keyframes marqueeScroll {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+            animation: marqueeScroll 22s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track,
+        .marquee-wrapper:active .marquee-track {
+            animation-play-state: paused;
         }
     </style>
 </head>
@@ -52,9 +65,15 @@
         <div class="max-w-4xl mx-auto px-4 py-3.5 sm:py-4 flex items-center justify-between gap-3">
             <!-- Brand / Logo -->
             <div class="flex items-center gap-3">
-                <div class="bg-white dark:bg-slate-800 text-[#1554A1] dark:text-blue-400 p-2 rounded-xl shadow-sm shrink-0">
-                    <!-- Ikon Perisai / Parkir -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:h-7 sm:w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white p-0.5 shadow-sm shrink-0 overflow-hidden flex items-center justify-center border border-white/40 dark:border-slate-700">
+                    <!-- Logo PNG Kabinet Progresif Wisma FOBA (dengan fallback SVG jika file belum ada) -->
+                    <img
+                        src="https://drive.google.com/thumbnail?id=110nbXN8PLG4TQmGhneXhHttl76kuvmDo&sz=w600"
+                        alt="Logo Kabinet Progresif Wisma FOBA"
+                        class="w-full h-full object-contain rounded-full"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="hidden h-7 w-7 sm:h-8 sm:w-8 text-[#1554A1] dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
                 </div>
@@ -115,6 +134,21 @@
         <!-- SECTION 1: HALAMAN UTAMA CEK PLAT NOMOR   -->
         <!-- ========================================= -->
         <section id="view-check" class="max-w-lg mx-auto space-y-5">
+            <!-- Pop-up / Banner Teks Berjalan di atas Nomor Plat Kendaraan -->
+            <div class="marquee-wrapper overflow-hidden rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700/70 px-3 py-2.5 shadow-sm flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center shrink-0 text-amber-600 dark:text-amber-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </span>
+                <div class="overflow-hidden flex-1">
+                    <div class="marquee-track text-xs sm:text-sm font-semibold text-amber-900 dark:text-amber-200">
+                        <span class="whitespace-nowrap pr-12">Pengumuman: Apabila menemukan unit kendaraan yang tidak terdaftar di area parkir Wisma FOBA, mohon segera laporkan kepada Pengurus.</span>
+                        <span class="whitespace-nowrap pr-12" aria-hidden="true">Pengumuman: Apabila menemukan unit kendaraan yang tidak terdaftar di area parkir Wisma FOBA, mohon segera laporkan kepada Pengurus.</span>
+                    </div>
+                </div>
+            </div>
+
             <!-- Kartu Pencarian (Gaya Bersih 3 Kolom) -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 transition-colors duration-200">
                 <div class="mb-5">
@@ -128,15 +162,27 @@
                 <form id="check-form" onsubmit="handleCheckPlate(event)" class="space-y-4">
                     <!-- 1 Kotak Input Tunggal Fleksibel -->
                     <div class="relative">
-                        <label for="plate-input" class="absolute -top-2.5 left-3 bg-white dark:bg-slate-900 px-1.5 text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 transition-colors duration-200">Nomor Plat</label>
+                        <label for="plate-input" class="absolute -top-2.5 left-3 bg-white dark:bg-slate-900 px-1.5 text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 transition-colors duration-200 z-10">Nomor Plat</label>
                         <input
                             type="text"
                             id="plate-input"
-                            placeholder="Contoh: BK 1234 FBA"
+                            placeholder="B 1234 ABC"
                             autocomplete="off"
                             spellcheck="false"
-                            class="w-full text-center text-lg sm:text-xl font-bold tracking-wider uppercase text-slate-900 dark:text-white bg-white dark:bg-slate-800/70 border border-slate-400 dark:border-slate-600 focus:border-[#1554A1] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#1554A1]/15 rounded-lg px-4 py-3.5 outline-none transition"
+                            class="w-full text-center text-lg sm:text-xl font-bold tracking-wider uppercase text-slate-900 dark:text-white bg-white dark:bg-slate-800/70 border border-slate-400 dark:border-slate-600 focus:border-[#1554A1] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#1554A1]/15 rounded-lg px-11 py-3.5 outline-none transition"
                         >
+                        <!-- Tombol Reset / Hapus Teks (X) -->
+                        <button
+                            type="button"
+                            id="clear-plate-btn"
+                            onclick="clearPlateInput()"
+                            aria-label="Hapus nomor plat"
+                            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-700 transition-colors"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
                     </div>
 
                     <button type="submit" class="w-full bg-[#1C64B8] hover:bg-[#1554A1] dark:bg-blue-600 dark:hover:bg-blue-500 active:scale-[0.99] text-white font-bold text-sm sm:text-base tracking-wide py-3.5 rounded-lg shadow-sm transition-all uppercase">
@@ -155,7 +201,7 @@
     <!-- Footer Sederhana -->
     <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 mt-auto transition-colors duration-200">
         <div class="max-w-4xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400 font-medium">
-            Sistem Parkir FOBA &bull; Cek Plat Mobil Member FOBA.
+            Pengurus Wisma FOBA 2027-2029
         </div>
     </footer>
 
@@ -211,7 +257,7 @@
             if (!raw) return 'Member';
 
             const upper = raw.toUpperCase();
-            if (upper.includes('PENGHUNI') || upper.includes('ALUMNI') || upper.includes('KHUSUS')) {
+            if (upper.includes('PENGHUNI') || upper.includes('ALUMNI') || upper.includes('KHUSUS') || upper.includes('RT LAMA')) {
                 return 'Penghuni / Alumni / Khusus';
             }
             if (upper === 'MEMBER') {
@@ -223,13 +269,7 @@
 
         /** Muat data member langsung dari Google Sheets CSV */
         async function loadMembersFromCSV(isManual = false) {
-            const statusEl = document.getElementById('db-status');
             const refreshIcon = document.getElementById('icon-refresh');
-
-            if (statusEl) {
-                statusEl.textContent = 'Menyinkronkan CSV...';
-                statusEl.className = 'text-[11px] font-semibold text-amber-500 dark:text-amber-400';
-            }
             if (refreshIcon) refreshIcon.classList.add('animate-spin');
 
             try {
@@ -260,7 +300,6 @@
                 if (statusIdx === -1) statusIdx = 7;
 
                 const parsedMembers = [];
-                let totalLahan = 0;
                 for (let i = 1; i < rows.length; i++) {
                     const row = rows[i];
                     if (!row || row.length === 0) continue;
@@ -270,8 +309,6 @@
 
                     // Lewati baris kosong atau baris rekap bawah yang tidak memiliki plat nomor
                     if (!cleanPlate) continue;
-
-                    totalLahan++;
 
                     const rawStatus = statusIdx >= 0 ? (row[statusIdx] || '') : '';
                     const name = nameIdx >= 0 ? (row[nameIdx] || '-') : '-';
@@ -317,19 +354,10 @@
 
                 members = parsedMembers;
 
-                if (statusEl) {
-                    statusEl.textContent = `Terhubung • ${totalLahan} unit terdata`;
-                    statusEl.className = 'text-[11px] font-semibold text-emerald-600 dark:text-emerald-400';
-                }
-
                 if (isManual) {
                     showToast('Database diperbarui', true);
                 }
             } catch (error) {
-                if (statusEl) {
-                    statusEl.textContent = 'Gagal memuat CSV';
-                    statusEl.className = 'text-[11px] font-semibold text-red-500 dark:text-red-400';
-                }
                 showToast('Gagal memuat data dari Google Sheets.', false);
             } finally {
                 if (refreshIcon) refreshIcon.classList.remove('animate-spin');
@@ -442,15 +470,24 @@
         // LOGIKA CEK PLAT NOMOR (INPUT TUNGGAL)
         // ==========================================
         const plateInputEl = document.getElementById('plate-input');
+        const clearPlateBtn = document.getElementById('clear-plate-btn');
 
-        // Otomatis uppercase saat mengetik
+        // Otomatis uppercase saat mengetik & atur visibilitas tombol X
         plateInputEl.addEventListener('input', () => {
             plateInputEl.value = plateInputEl.value.toUpperCase();
+            if (plateInputEl.value.length > 0) {
+                clearPlateBtn.classList.remove('hidden');
+            } else {
+                clearPlateBtn.classList.add('hidden');
+            }
         });
 
-        function quickTest(plate) {
-            plateInputEl.value = plate;
-            checkPlate(plate);
+        /** Hapus isi input plat nomor & sembunyikan hasil pencarian */
+        function clearPlateInput() {
+            plateInputEl.value = '';
+            clearPlateBtn.classList.add('hidden');
+            document.getElementById('result-container').classList.add('hidden');
+            plateInputEl.focus();
         }
 
         function handleCheckPlate(e) {
@@ -460,6 +497,10 @@
             if (!normalizePlate(rawPlate)) {
                 showToast('Silakan masukkan nomor plat terlebih dahulu.', false);
                 plateInputEl.focus();
+                return;
+            }
+            if (members.length === 0) {
+                showToast('Database sedang dimuat, silakan coba sebentar lagi.', false);
                 return;
             }
             checkPlate(rawPlate);
@@ -479,14 +520,14 @@
                 container.innerHTML = `
                     <div class="animate-result rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-md transition-colors duration-200">
                         <!-- Header Badge & Status -->
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1554A1]/10 dark:bg-blue-500/20 border border-[#1554A1]/25 dark:border-blue-400/40 text-[#1554A1] dark:text-blue-300 text-xs font-extrabold tracking-wider uppercase">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                        <div class="flex items-center justify-between gap-2 mb-4 flex-nowrap">
+                            <span class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-[#1554A1]/10 dark:bg-blue-500/20 border border-[#1554A1]/25 dark:border-blue-400/40 text-[#1554A1] dark:text-blue-300 text-[10px] sm:text-xs font-extrabold tracking-wide uppercase whitespace-nowrap shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 sm:h-3.5 sm:w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                 </svg>
                                 <span>TERDAFTAR</span>
                             </span>
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold tracking-wider uppercase ${statusBadgeClass}">
+                            <span class="inline-flex items-center px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-extrabold tracking-wide uppercase whitespace-nowrap truncate ${statusBadgeClass}">
                                 ${escapeHtml(statusLabel)}
                             </span>
                         </div>
@@ -550,7 +591,8 @@
                             href="${waUrl}"
                             target="_blank"
                             rel="noopener noreferrer"
-                            onclick="copyReportFallback('${escapeHtml(displayPlate)}')"
+                            data-plate="${escapeHtml(displayPlate)}"
+                            id="wa-report-btn"
                             class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition-all"
                         >
                             <!-- Ikon WhatsApp -->
@@ -561,6 +603,11 @@
                         </a>
                     </div>
                 `;
+
+                const waBtn = document.getElementById('wa-report-btn');
+                if (waBtn) {
+                    waBtn.addEventListener('click', () => copyReportFallback(displayPlate));
+                }
             }
 
             // Scroll lembut ke kartu hasil di layar HP
