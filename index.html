@@ -91,7 +91,7 @@
                     onclick="loadMembersFromCSV(true)"
                     title="Muat ulang database dari Google Sheets"
                     aria-label="Muat ulang database"
-                    class="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-white/20 dark:border-slate-700 transition-all"
+                    class="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-white/20 dark:border-slate-700 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                     <svg id="icon-refresh" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -120,10 +120,10 @@
     </header>
 
     <!-- Area Konten Utama -->
-    <main class="flex-grow max-w-4xl w-full mx-auto px-4 pt-6 sm:pt-8 pb-24 sm:pb-20">
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 pt-6 sm:pt-8 pb-24 sm:pb-20 relative">
 
         <!-- Notifikasi Toast / Message Box (Pengganti alert) -->
-        <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div id="toast-container" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
             <div id="toast-message" class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700 text-sm font-semibold flex items-center gap-2.5">
                 <span id="toast-icon"></span>
                 <span id="toast-text"></span>
@@ -133,7 +133,7 @@
         <!-- ========================================= -->
         <!-- SECTION 1: HALAMAN UTAMA CEK PLAT NOMOR   -->
         <!-- ========================================= -->
-        <section id="view-check" class="max-w-lg mx-auto space-y-5">
+        <section id="view-check" class="relative z-10 max-w-lg mx-auto space-y-5">
             <!-- Pop-up / Banner Teks Berjalan di atas Nomor Plat Kendaraan -->
             <div class="marquee-wrapper overflow-hidden rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700/70 px-3 py-2.5 shadow-sm flex items-center gap-2.5">
                 <span class="inline-flex items-center justify-center shrink-0 text-amber-600 dark:text-amber-400">
@@ -233,6 +233,7 @@
         const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkVD4_NFNFHTS5GceRsIZXqKWzvi4b1kvtPkf1x9GYSO0KlV_hF3SNIvrzymWu8_o4ae0paBmnhu00/pub?gid=1779053848&single=true&output=csv';
 
         let members = [];
+        let isLoadingCSV = false;
 
         /** Parse teks CSV menjadi array baris & kolom (aman untuk tanda kutip) */
         function parseCSV(text) {
@@ -290,7 +291,12 @@
 
         /** Muat data member langsung dari Google Sheets CSV */
         async function loadMembersFromCSV(isManual = false) {
+            if (isLoadingCSV) return;
+            isLoadingCSV = true;
+
+            const refreshBtn = document.getElementById('refresh-db-btn');
             const refreshIcon = document.getElementById('icon-refresh');
+            if (refreshBtn) refreshBtn.disabled = true;
             if (refreshIcon) refreshIcon.classList.add('animate-spin');
 
             try {
@@ -381,6 +387,8 @@
             } catch (error) {
                 showToast('Gagal memuat data dari Google Sheets.', false);
             } finally {
+                isLoadingCSV = false;
+                if (refreshBtn) refreshBtn.disabled = false;
                 if (refreshIcon) refreshIcon.classList.remove('animate-spin');
             }
         }
@@ -592,10 +600,11 @@
                 const waUrl = `https://wa.me/?text=${encodeURIComponent(reportMessage)}`;
 
                 container.innerHTML = `
-                    <div class="animate-result bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 transition-colors duration-200">
+                    <div class="animate-result bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-red-200 dark:border-red-900/60 p-5 sm:p-6 transition-colors duration-200">
                         <div class="flex items-center gap-2.5 mb-3">
-                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-500 text-white shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <span class="relative inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-500 text-white shrink-0">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-50"></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="relative h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                                 </svg>
                             </span>
@@ -656,6 +665,9 @@
             const message = buildReportMessage(plate);
             const temp = document.createElement('textarea');
             temp.value = message;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
             document.body.appendChild(temp);
             temp.select();
             try {
