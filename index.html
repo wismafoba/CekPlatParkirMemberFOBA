@@ -120,7 +120,7 @@
     </header>
 
     <!-- Area Konten Utama -->
-    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 pt-6 sm:pt-8 pb-24 sm:pb-20">
 
         <!-- Notifikasi Toast / Message Box (Pengganti alert) -->
         <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
@@ -204,6 +204,27 @@
             Pengurus Wisma FOBA 2027-2029
         </div>
     </footer>
+
+    <!-- Floating Pop-up Call Center WA Ketua Keamanan -->
+    <a
+        href="https://wa.me/6282246348462?text=Halo%20Ketua%20Keamanan%20Wisma%20FOBA%2C%20saya%20ingin%20melapor%20terkait%20parkir%20kendaraan."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Call Center WA Ketua Keamanan"
+        class="fixed bottom-16 sm:bottom-14 right-4 sm:right-6 z-40 group flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white pl-3.5 pr-4 py-2.5 rounded-full shadow-lg shadow-emerald-900/30 border border-emerald-400/40 transition-all"
+    >
+        <!-- Ikon WhatsApp -->
+        <span class="relative flex h-6 w-6 items-center justify-center shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-50"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="relative h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.125.554 4.198 1.605 6.025l-1.605 5.975 6.135-1.609c1.766.963 3.761 1.472 5.865 1.472 6.627 0 12-5.373 12-12s-5.373-12-12-12zm0 21.81c-1.889 0-3.739-.507-5.351-1.466l-.384-.228-3.98.104 1.063-3.881-.25-.398c-1.051-1.672-1.606-3.606-1.606-5.587 0-5.409 4.402-9.811 9.811-9.811 5.409 0 9.811 4.402 9.811 9.811 0 5.409-4.402 9.811-9.811 9.811z"/>
+            </svg>
+        </span>
+        <div class="text-left leading-tight">
+            <span class="block text-[10px] font-semibold text-emerald-100 uppercase tracking-wide">Ketua Keamanan</span>
+            <span class="block text-xs font-extrabold whitespace-nowrap">Call Center WA</span>
+        </div>
+    </a>
 
     <script>
         // ==========================================
@@ -475,11 +496,7 @@
         // Otomatis uppercase saat mengetik & atur visibilitas tombol X
         plateInputEl.addEventListener('input', () => {
             plateInputEl.value = plateInputEl.value.toUpperCase();
-            if (plateInputEl.value.length > 0) {
-                clearPlateBtn.classList.remove('hidden');
-            } else {
-                clearPlateBtn.classList.add('hidden');
-            }
+            clearPlateBtn.classList.toggle('hidden', plateInputEl.value.length === 0);
         });
 
         /** Hapus isi input plat nomor & sembunyikan hasil pencarian */
@@ -591,7 +608,6 @@
                             href="${waUrl}"
                             target="_blank"
                             rel="noopener noreferrer"
-                            data-plate="${escapeHtml(displayPlate)}"
                             id="wa-report-btn"
                             class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition-all"
                         >
