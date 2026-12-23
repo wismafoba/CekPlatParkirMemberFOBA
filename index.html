@@ -22,6 +22,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Preload logo agar langsung tampil tanpa delay -->
+    <link rel="preload" as="image" href="https://drive.google.com/thumbnail?id=110nbXN8PLG4TQmGhneXhHttl76kuvmDo&sz=w256" fetchpriority="high">
     <style>
         /* Animasi masuk halus untuk kartu hasil */
         @keyframes fadeSlideUp {
@@ -68,8 +70,12 @@
                 <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white p-0.5 shadow-sm shrink-0 overflow-hidden flex items-center justify-center border border-white/40 dark:border-slate-700">
                     <!-- Logo PNG Kabinet Progresif Wisma FOBA (dengan fallback SVG jika file belum ada) -->
                     <img
-                        src="https://drive.google.com/thumbnail?id=110nbXN8PLG4TQmGhneXhHttl76kuvmDo&sz=w600"
+                        src="https://drive.google.com/thumbnail?id=110nbXN8PLG4TQmGhneXhHttl76kuvmDo&sz=w256"
                         alt="Logo Kabinet Progresif Wisma FOBA"
+                        width="64"
+                        height="64"
+                        fetchpriority="high"
+                        decoding="async"
                         class="w-full h-full object-contain rounded-full"
                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                     >
