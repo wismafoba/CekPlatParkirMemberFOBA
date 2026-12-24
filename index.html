@@ -816,7 +816,7 @@
 
                 const waBtn = document.getElementById('wa-report-btn');
                 if (waBtn) {
-                    waBtn.addEventListener('click', () => copyReportFallback(displayPlate));
+                    waBtn.addEventListener('click', () => copyReportFallback(reportMessage));
                 }
             }
 
@@ -828,14 +828,38 @@
 
         /** Buat teks pesan laporan WhatsApp untuk kendaraan tidak terdaftar */
         function buildReportMessage(plate) {
+            const now = new Date();
+            let datePart = now.toLocaleDateString('id-ID');
+            let timePart = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.');
+
+            try {
+                datePart = new Intl.DateTimeFormat('id-ID', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                    timeZone: 'Asia/Jakarta'
+                }).format(now);
+                timePart = new Intl.DateTimeFormat('id-ID', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false,
+                    timeZone: 'Asia/Jakarta'
+                }).format(now).replace(':', '.');
+            } catch (e) {
+                // Gunakan fallback lokal jika timeZone Asia/Jakarta tidak didukung
+            }
+
             return [
-                'Halo Pengurus / Ketua Keamanan Wisma FOBA,',
+                'Halo Pengurus FOBA,',
                 '',
-                'Izin melaporkan kendaraan yang tidak terdaftar di database Member Parkir Wisma FOBA:',
+                'Izin melaporkan kendaraan yang *tidak terdaftar* pada sistem Cek Plat Mobil Member FOBA:',
                 '',
-                `• *Plat Nomor:* ${plate}`,
+                `• *Nomor Polisi:* ${plate}`,
+                '• *Status:* Bukan Member / Plat Tidak Terdaftar',
+                `• *Waktu Pengecekan:* ${datePart} pukul ${timePart} WIB`,
                 '',
-                'Mohon tindak lanjutnya. Terima kasih.'
+                'Mohon arahan dan tindak lanjutnya. Terima kasih.'
             ].join('\n');
         }
 
@@ -904,9 +928,9 @@
         }
 
         /** Salin pesan laporan ke clipboard sebagai cadangan saat membuka WhatsApp */
-        function copyReportFallback(plate) {
+        function copyReportFallback(message) {
             copyToClipboard(
-                buildReportMessage(plate),
+                message,
                 'Membuka WhatsApp & pesan laporan disalin!',
                 'Membuka WhatsApp Pengurus...'
             );
