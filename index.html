@@ -24,6 +24,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Preload logo agar langsung tampil tanpa delay -->
     <link rel="preload" as="image" href="https://drive.google.com/thumbnail?id=110nbXN8PLG4TQmGhneXhHttl76kuvmDo&sz=w256" fetchpriority="high">
+    <!-- Meta PWA untuk Add to Home Screen -->
+    <meta name="theme-color" content="#1554A1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cek Plat FOBA">
+    <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=110nbXN8PLG4TQmGhneXhHttl76kuvmDo&sz=w256">
     <style>
         /* Animasi masuk halus untuk kartu hasil */
         @keyframes fadeSlideUp {
@@ -84,17 +90,24 @@
             animation: warningWiggle 1.8s ease-in-out infinite;
             transform-origin: center center;
         }
+        /* Rapikan input date di iOS Safari agar lebar & tinggi sejajar */
+        input[type="date"] {
+            -webkit-appearance: none;
+            appearance: none;
+            min-width: 0;
+            max-width: 100%;
+        }
     </style>
 </head>
-<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden transition-colors duration-200">
 
     <!-- Header & Navigasi Utama -->
     <header class="bg-[#1554A1] dark:bg-slate-900 text-white shadow-md sticky top-0 z-30 border-b border-transparent dark:border-slate-800 transition-colors duration-200">
         <div class="max-w-4xl mx-auto px-4 py-3.5 sm:py-4 flex items-center justify-between gap-3">
             <!-- Brand / Logo -->
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3 min-w-0">
                 <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white p-0.5 shadow-sm shrink-0 overflow-hidden flex items-center justify-center border border-white/40 dark:border-slate-700">
-                    <!-- Logo PNG Kabinet Progresif Wisma FOBA (dengan fallback SVG jika file belum ada) -->
+                    <!-- Logo PNG Kabinet Progresif Wisma FOBA -->
                     <img
                         src="https://drive.google.com/thumbnail?id=110nbXN8PLG4TQmGhneXhHttl76kuvmDo&sz=w256"
                         alt="Logo Kabinet Progresif Wisma FOBA"
@@ -103,18 +116,28 @@
                         fetchpriority="high"
                         decoding="async"
                         class="w-full h-full object-contain rounded-full"
-                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                        onerror="this.style.display='none';"
                     >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="hidden h-7 w-7 sm:h-8 sm:w-8 text-[#1554A1] dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
                 </div>
-                <div>
-                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">Cek Plat Mobil Member FOBA</h1>
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-snug truncate">Cek Plat Mobil Member FOBA</h1>
                 </div>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
+                <!-- Tombol Pasang ke Layar Utama (PWA - tampil otomatis jika didukung) -->
+                <button
+                    type="button"
+                    id="install-pwa-btn"
+                    onclick="installPWA()"
+                    aria-label="Pasang ke Layar Utama"
+                    class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-white/20 dark:border-slate-700 text-xs font-bold transition-all"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    <span class="hidden sm:inline">Pasang</span>
+                </button>
                 <!-- Tombol Toggle Night Mode -->
                 <button
                     type="button"
@@ -173,7 +196,7 @@
                     <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed text-justify">
                         Ketik nomor plat dengan atau tanpa spasi (huruf besar maupun kecil bebas).
                     </p>
-                    <div class="mt-2.5 flex flex-nowrap items-center justify-between sm:justify-start gap-1 sm:gap-1.5 text-[10px] sm:text-xs text-slate-600 dark:text-slate-400 overflow-x-auto">
+                    <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-[10px] sm:text-xs text-slate-600 dark:text-slate-400">
                         <span class="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">Contoh:</span>
                         <span class="px-1.5 sm:px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0">BK 1234 FBA</span>
                         <span class="px-1.5 sm:px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0">bk1234fba</span>
@@ -212,6 +235,22 @@
                     <button type="submit" class="w-full bg-[#1C64B8] hover:bg-[#1554A1] dark:bg-blue-600 dark:hover:bg-blue-500 active:scale-[0.99] text-white font-bold text-sm sm:text-base tracking-wide py-3.5 rounded-lg shadow-sm transition-all uppercase">
                         Cek Plat
                     </button>
+
+                    <div class="flex justify-center pt-0.5">
+                        <button
+                            type="button"
+                            onclick="openTempReportModal()"
+                            class="inline-flex items-center justify-center gap-1.5 bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/50 dark:hover:bg-blue-900/60 text-[#1554A1] dark:text-blue-300 border border-blue-300/80 dark:border-blue-700/70 font-semibold text-xs py-1.5 px-3 rounded-full transition-all active:scale-95 shadow-sm"
+                        >
+                            <span class="relative inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#1C64B8] dark:bg-blue-500 text-white shrink-0">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-50"></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="relative h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 4h5m-7 9h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </span>
+                            <span>Lapor Tamu / Mobil Sementara</span>
+                        </button>
+                    </div>
                 </form>
             </div>
 
@@ -228,48 +267,6 @@
             Pengurus Wisma FOBA 2027-2029
         </div>
     </footer>
-
-    <!-- Modal Tata Tertib Parkir Wisma FOBA -->
-    <div id="rules-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="if (event.target === this) closeRulesModal()">
-        <div class="animate-result w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
-            <div class="bg-[#1554A1] dark:bg-slate-800 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
-                <div>
-                    <h3 class="text-sm sm:text-base font-extrabold tracking-wide">Tata Tertib Parkir Wisma FOBA</h3>
-                </div>
-                <button
-                    type="button"
-                    onclick="closeRulesModal()"
-                    aria-label="Tutup Tata Tertib"
-                    class="p-1.5 rounded-lg hover:bg-white/20 transition-colors"
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-            <div class="p-5 max-h-[70vh] overflow-y-auto">
-                <ol class="list-decimal list-outside pl-5 space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
-                    <li>Hanya kendaraan yang terdaftar di database Member Parkir FOBA yang diizinkan parkir di area dalam.</li>
-                    <li>Setiap keperluan pemindahan unit member atau hal lain yang mengharuskan menghubungi pemilik kendaraan, wajib melapor kepada <strong>Pengurus / Ketua Keamanan</strong> terlebih dahulu.</li>
-                    <li>Dilarang keras mendaftarkan member selain petugas pengurus resmi Wisma FOBA.</li>
-                    <li>Member yang tidak menaati tata tertib aturan akan dikeluarkan dari keanggotaan Member Parkir Wisma FOBA.</li>
-                </ol>
-                <div class="mt-5 pt-3 border-t border-slate-200/80 dark:border-slate-700/80 text-right">
-                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Tertanda,</p>
-                    <p class="text-xs sm:text-sm font-bold text-[#1554A1] dark:text-blue-400 mt-0.5">Ketua Keamanan</p>
-                </div>
-            </div>
-            <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-700 flex justify-end">
-                <button
-                    type="button"
-                    onclick="closeRulesModal()"
-                    class="px-4 py-2 rounded-lg bg-[#1C64B8] hover:bg-[#1554A1] dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs sm:text-sm font-bold transition-colors"
-                >
-                    Mengerti
-                </button>
-            </div>
-        </div>
-    </div>
 
     <!-- Modal Pop-up Himbauan Awal (Muncul 1x saat pertama kali buka web) -->
     <div id="welcome-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="if (event.target === this) closeWelcomeModal()">
@@ -322,6 +319,98 @@
         </div>
     </div>
 
+    <!-- Modal Form Lapor Tamu / Mobil Sementara -->
+    <div id="temp-report-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="if (event.target === this) closeTempReportModal()">
+        <div class="animate-result w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <!-- Header Modal -->
+            <div class="bg-amber-600 dark:bg-amber-700 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M3 11l1.5-4.5A2 2 0 016.4 5h11.2a2 2 0 011.9 1.5L21 11M3 11h18v6a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H6v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-6z" />
+                    </svg>
+                    <div class="min-w-0">
+                        <h3 class="text-sm sm:text-base font-extrabold leading-tight truncate">Lapor Tamu / Mobil Sementara</h3>
+                        <p class="text-[11px] text-amber-100">Terkirim ke WA Ketua Keamanan</p>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeTempReportModal()"
+                    aria-label="Tutup Form"
+                    class="p-1.5 rounded-lg hover:bg-white/20 transition-colors shrink-0"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Form Isi Laporan -->
+            <form id="temp-report-form" onsubmit="event.preventDefault();" class="p-5 space-y-4">
+                <div>
+                    <label for="temp-plate" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Nomor Plat Kendaraan *</label>
+                    <input
+                        type="text"
+                        id="temp-plate"
+                        required
+                        placeholder="Contoh: BL 1234 XX"
+                        autocapitalize="characters"
+                        oninput="this.value = this.value.toUpperCase(); updateTempReportWALink();"
+                        class="w-full h-[42px] px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-sm font-bold uppercase text-slate-800 dark:text-white outline-none transition"
+                    >
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="min-w-0">
+                        <label for="temp-vehicle" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Jenis / Warna</label>
+                        <input
+                            type="text"
+                            id="temp-vehicle"
+                            placeholder="Avanza Hitam"
+                            oninput="updateTempReportWALink()"
+                            class="w-full h-[42px] px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-sm text-slate-800 dark:text-white outline-none transition"
+                        >
+                    </div>
+                    <div class="min-w-0">
+                        <label for="temp-until-date" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Sampai Tanggal</label>
+                        <input
+                            type="date"
+                            id="temp-until-date"
+                            onchange="updateTempReportWALink()"
+                            oninput="updateTempReportWALink()"
+                            class="w-full h-[42px] min-w-0 max-w-full px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-sm text-slate-800 dark:text-white outline-none transition"
+                        >
+                    </div>
+                </div>
+
+                <div>
+                    <label for="temp-note" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Keterangan / Tujuan</label>
+                    <textarea
+                        id="temp-note"
+                        rows="2"
+                        placeholder="Contoh: Tamu kamar 102 / antar barang..."
+                        oninput="updateTempReportWALink()"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-sm text-slate-800 dark:text-white outline-none transition resize-none"
+                    ></textarea>
+                </div>
+
+                <a
+                    id="temp-wa-btn"
+                    href="https://wa.me/6282246348462"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="return handleTempReportWAClick(event)"
+                    class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-md transition-all"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.125.554 4.198 1.605 6.025l-1.605 5.975 6.135-1.609c1.766.963 3.761 1.472 5.865 1.472 6.627 0 12-5.373 12-12s-5.373-12-12-12zm0 21.81c-1.889 0-3.739-.507-5.351-1.466l-.384-.228-3.98.104 1.063-3.881-.25-.398c-1.051-1.672-1.606-3.606-1.606-5.587 0-5.409 4.402-9.811 9.811-9.811 5.409 0 9.811 4.402 9.811 9.811 0 5.409-4.402 9.811-9.811 9.811z"/>
+                    </svg>
+                    <span>Kirim ke WA Ketua Keamanan</span>
+                </a>
+            </form>
+        </div>
+    </div>
+
     <!-- Floating Pop-up Call Center WA Ketua Keamanan -->
     <a
         href="https://wa.me/6282246348462?text=Halo%20Ketua%20Keamanan%20Wisma%20FOBA%2C%20saya%20ingin%20melapor%20terkait%20parkir%20kendaraan."
@@ -348,9 +437,33 @@
         // DATA MEMBER PARKIR FOBA & KONFIGURASI CSV
         // ==========================================
         const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkVD4_NFNFHTS5GceRsIZXqKWzvi4b1kvtPkf1x9GYSO0KlV_hF3SNIvrzymWu8_o4ae0paBmnhu00/pub?gid=1779053848&single=true&output=csv';
+        const CACHE_DATA_KEY = 'foba_members_cache';
+        const CACHE_TIME_KEY = 'foba_members_cache_time';
 
         let members = [];
         let isLoadingCSV = false;
+
+        /** Simpan data member ke cache localStorage (Mode Offline) */
+        function saveMembersCache(data) {
+            try {
+                localStorage.setItem(CACHE_DATA_KEY, JSON.stringify(data));
+                localStorage.setItem(CACHE_TIME_KEY, new Date().toISOString());
+            } catch (e) {
+                // Abaikan jika storage penuh atau diblokir
+            }
+        }
+
+        /** Muat data member dari cache localStorage saat offline */
+        function loadMembersCache() {
+            try {
+                const raw = localStorage.getItem(CACHE_DATA_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
+            } catch (e) {
+                return null;
+            }
+        }
 
         /** Parse teks CSV menjadi array baris & kolom (aman untuk tanda kutip) */
         function parseCSV(text) {
@@ -492,19 +605,30 @@
                 }
 
                 members = parsedMembers;
+                saveMembersCache(parsedMembers);
 
                 if (isManual) {
                     showToast('Database diperbarui', true);
                 }
             } catch (error) {
-                showToast('Gagal memuat data dari Google Sheets.', false);
+                const cached = loadMembersCache();
+                if (cached) {
+                    members = cached;
+                    showToast('Offline: Menggunakan data cache terakhir.', false);
+                } else {
+                    showToast('Gagal memuat data dari Google Sheets.', false);
+                }
             } finally {
                 isLoadingCSV = false;
             }
         }
 
-        // Otomatis muat data CSV saat halaman selesai dibuka
+        // Otomatis muat data CSV saat halaman selesai dibuka (gunakan cache dulu agar instan)
         window.addEventListener('DOMContentLoaded', () => {
+            const cached = loadMembersCache();
+            if (cached) {
+                members = cached;
+            }
             loadMembersFromCSV(false);
             showWelcomeModalOnce();
         });
@@ -662,6 +786,19 @@
             const container = document.getElementById('result-container');
 
             container.classList.remove('hidden');
+
+            // Haptic feedback (Efek getar di perangkat HP yang mendukung)
+            try {
+                if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+                    if (found) {
+                        navigator.vibrate(60); // 1x getar pendek: Terdaftar
+                    } else {
+                        navigator.vibrate([120, 80, 120]); // 2x getar tegas: Tidak Terdaftar
+                    }
+                }
+            } catch (e) {
+                // Abaikan jika browser memblokir getar
+            }
 
             if (found) {
                 const statusLabel = found.status === 'Member' ? 'MEMBER PARKIR' : found.status.toUpperCase();
@@ -944,23 +1081,6 @@
         }
 
         // ==========================================
-        // MODAL TATA TERTIB PARKIR
-        // ==========================================
-        function openRulesModal() {
-            const modal = document.getElementById('rules-modal');
-            if (!modal) return;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeRulesModal() {
-            const modal = document.getElementById('rules-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // ==========================================
         // MODAL HIMBAUAN AWAL (MUNCUL 1X)
         // ==========================================
         const WELCOME_KEY = 'foba_welcome_seen';
@@ -988,6 +1108,194 @@
                 // Abaikan jika storage diblokir
             }
         }
+
+        // ==========================================
+        // MODAL LAPOR TAMU / MOBIL SEMENTARA
+        // ==========================================
+        function openTempReportModal() {
+            const modal = document.getElementById('temp-report-modal');
+            const tempPlate = document.getElementById('temp-plate');
+            const tempDate = document.getElementById('temp-until-date');
+            if (!modal) return;
+
+            // Otomatis isi plat jika sudah diketik di kolom pencarian
+            if (tempPlate && plateInputEl.value.trim()) {
+                tempPlate.value = plateInputEl.value.trim().toUpperCase();
+            }
+            // Default tanggal hari ini
+            if (tempDate && !tempDate.value) {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                tempDate.value = `${yyyy}-${mm}-${dd}`;
+            }
+
+            updateTempReportWALink();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTempReportModal() {
+            const modal = document.getElementById('temp-report-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function formatIndoDate(dateStr) {
+            if (!dateStr) return '-';
+            try {
+                const [y, m, d] = dateStr.split('-').map(Number);
+                const dateObj = new Date(y, m - 1, d);
+                return new Intl.DateTimeFormat('id-ID', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }).format(dateObj);
+            } catch (e) {
+                return dateStr;
+            }
+        }
+
+        function buildTempReportWAUrl() {
+            const plate = (document.getElementById('temp-plate')?.value || '').trim().toUpperCase();
+            const vehicle = (document.getElementById('temp-vehicle')?.value || '').trim() || '-';
+            const untilDate = formatIndoDate(document.getElementById('temp-until-date')?.value || '');
+            const note = (document.getElementById('temp-note')?.value || '').trim() || '-';
+
+            const now = new Date();
+            let reportedAt = now.toLocaleString('id-ID');
+            try {
+                reportedAt = new Intl.DateTimeFormat('id-ID', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false,
+                    timeZone: 'Asia/Jakarta'
+                }).format(now).replace(':', '.') + ' WIB';
+            } catch (err) {
+                // Gunakan fallback lokal jika timeZone tidak didukung
+            }
+
+            const message = [
+                'Assalamualaikum / Halo Ketua Keamanan Wisma FOBA,',
+                '',
+                '*LAPORAN TAMU / MOBIL SEMENTARA*',
+                '────────────────',
+                `• *Nomor Plat:* ${plate || '-'}`,
+                `• *Jenis / Warna:* ${vehicle}`,
+                `• *Sampai Tanggal:* ${untilDate}`,
+                `• *Keterangan / Tujuan:* ${note}`,
+                `• *Waktu Lapor:* ${reportedAt}`,
+                '────────────────',
+                '',
+                'Mohon izin parkir sementara. Terima kasih.'
+            ].join('\n');
+
+            return `https://wa.me/6282246348462?text=${encodeURIComponent(message)}`;
+        }
+
+        function updateTempReportWALink() {
+            const btn = document.getElementById('temp-wa-btn');
+            if (!btn) return;
+            btn.href = buildTempReportWAUrl();
+        }
+
+        function handleTempReportWAClick(e) {
+            const plateEl = document.getElementById('temp-plate');
+            const plate = (plateEl?.value || '').trim().toUpperCase();
+            if (!plate) {
+                e.preventDefault();
+                showToast('Nomor plat kendaraan wajib diisi.', false);
+                if (plateEl) plateEl.focus();
+                return false;
+            }
+            updateTempReportWALink();
+            closeTempReportModal();
+            return true;
+        }
+
+        // ==========================================
+        // PWA: PASANG KE LAYAR UTAMA (ADD TO HOME SCREEN)
+        // ==========================================
+        let deferredInstallPrompt = null;
+
+        /** Buat Web App Manifest dinamis dalam 1 file HTML */
+        (function setupDynamicManifest() {
+            try {
+                const pageUrl = window.location.href.split('#')[0].split('?')[0];
+                const manifest = {
+                    id: pageUrl,
+                    name: 'Cek Plat Mobil Member FOBA',
+                    short_name: 'Cek Plat FOBA',
+                    start_url: pageUrl,
+                    scope: pageUrl.substring(0, pageUrl.lastIndexOf('/') + 1),
+                    display: 'standalone',
+                    background_color: '#0f172a',
+                    theme_color: '#1554A1',
+                    icons: [
+                        {
+                            src: 'https://drive.google.com/thumbnail?id=110nbXN8PLG4TQmGhneXhHttl76kuvmDo&sz=w192',
+                            sizes: '192x192',
+                            type: 'image/png'
+                        },
+                        {
+                            src: 'https://drive.google.com/thumbnail?id=110nbXN8PLG4TQmGhneXhHttl76kuvmDo&sz=w512',
+                            sizes: '512x512',
+                            type: 'image/png'
+                        }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(blob);
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = manifestUrl;
+                document.head.appendChild(link);
+            } catch (e) {
+                // Abaikan jika browser tidak mendukung Blob manifest
+            }
+        })();
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const btn = document.getElementById('install-pwa-btn');
+            if (btn) {
+                btn.classList.remove('hidden');
+                btn.classList.add('inline-flex');
+            }
+        });
+
+        async function installPWA() {
+            if (!deferredInstallPrompt) {
+                showToast('Gunakan menu browser lalu pilih "Tambahkan ke layar utama".', false);
+                return;
+            }
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            if (outcome === 'accepted') {
+                showToast('Aplikasi berhasil dipasang di layar utama!', true);
+            }
+            deferredInstallPrompt = null;
+            const btn = document.getElementById('install-pwa-btn');
+            if (btn) {
+                btn.classList.add('hidden');
+                btn.classList.remove('inline-flex');
+            }
+        }
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            const btn = document.getElementById('install-pwa-btn');
+            if (btn) {
+                btn.classList.add('hidden');
+                btn.classList.remove('inline-flex');
+            }
+        });
     </script>
 </body>
 </html>
