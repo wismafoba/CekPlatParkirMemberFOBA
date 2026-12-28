@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cek Plat Mobil Member FOBA</title>
+    <title>Cek Plat Parkir Member FOBA</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -120,7 +120,7 @@
                     >
                 </div>
                 <div class="min-w-0">
-                    <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-snug truncate drop-shadow-sm">Cek Plat Mobil Member FOBA</h1>
+                    <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-snug truncate drop-shadow-sm">Cek Plat Parkir Member FOBA</h1>
                 </div>
             </div>
 
@@ -707,6 +707,7 @@
             const container = document.getElementById('toast-container');
             const icon = document.getElementById('toast-icon');
             const text = document.getElementById('toast-text');
+            if (!container || !icon || !text) return;
 
             text.textContent = message;
             icon.innerHTML = isSuccess
@@ -732,12 +733,12 @@
 
             if (isDark) {
                 html.classList.add('dark');
-                iconMoon.classList.add('hidden');
-                iconSun.classList.remove('hidden');
+                if (iconMoon) iconMoon.classList.add('hidden');
+                if (iconSun) iconSun.classList.remove('hidden');
             } else {
                 html.classList.remove('dark');
-                iconMoon.classList.remove('hidden');
-                iconSun.classList.add('hidden');
+                if (iconMoon) iconMoon.classList.remove('hidden');
+                if (iconSun) iconSun.classList.add('hidden');
             }
         }
 
@@ -827,6 +828,16 @@
             if (found) {
                 const statusLabel = found.status === 'Member' ? 'MEMBER PARKIR' : found.status.toUpperCase();
                 const statusStyle = STATUS_STYLES[found.status] || STATUS_STYLES['DEFAULT_NEW'];
+                const isMotor = /motor|beat|vario|nmax|scoopy|pcx|mio|aerox|fazzio|vespa|ninja|cbr|r15|r25|klx|crf|rx[\s-]?king|supra|revo|jupiter|satria|mx|sonic|genio|filano|adv|lexi|xsr|mt[\s-]?15|mt[\s-]?25|vixion|byson|cb150|verza|megapro|tiger|smash|shogun|spin|nex|address|styla|stylo/i.test(`${found.status} ${found.type}`);
+                const vehicleIcon = isMotor
+                    ? `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="5.5" cy="17.5" r="3" />
+                        <circle cx="18.5" cy="17.5" r="3" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 6h2.5l1.5 4.5M8.5 17.5h4.5l2.5-5H9.5l-2-3.5H5.5M14 12.5l3 1.5" />
+                    </svg>`
+                    : `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M3 11l1.5-4.5A2 2 0 016.4 5h11.2a2 2 0 011.9 1.5L21 11M3 11h18v6a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H6v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-6z" />
+                    </svg>`;
 
                 container.innerHTML = `
                     <div class="animate-result rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 shadow-xl overflow-hidden transition-colors duration-200">
@@ -858,9 +869,7 @@
                                     ${found.isSharedSlot ? `<p class="text-[10px] sm:text-[11px] font-medium text-blue-100 mt-1">(Gonta-ganti : ${escapeHtml(found.allPlates)})</p>` : ''}
                                 </div>
                                 <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/25 backdrop-blur-sm flex items-center justify-center shrink-0">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M3 11l1.5-4.5A2 2 0 016.4 5h11.2a2 2 0 011.9 1.5L21 11M3 11h18v6a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H6v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-6z" />
-                                    </svg>
+                                    ${vehicleIcon}
                                 </div>
                             </div>
                         </div>
@@ -1014,7 +1023,7 @@
             return [
                 'Halo Pengurus FOBA,',
                 '',
-                'Izin melaporkan kendaraan yang *tidak terdaftar* pada sistem Cek Plat Mobil Member FOBA:',
+                'Izin melaporkan kendaraan yang *tidak terdaftar* pada sistem Cek Plat Parkir Member FOBA:',
                 '',
                 `• *Nomor Polisi:* ${plate}`,
                 '• *Status:* Bukan Member / Plat Tidak Terdaftar',
@@ -1034,7 +1043,7 @@
                 `• *Plat Nomor:* ${found.plate}`,
                 `• *Jenis / Merk:* ${found.type}`,
                 `• *Nama Pemilik:* ${maskName(found.name)}`,
-                `• *Warna Mobil:* ${found.color}`,
+                `• *Warna Kendaraan:* ${found.color}`,
                 `• *Status:* ${found.status}`,
                 '',
                 `*Keperluan:* ${keperluan || '-'}`,
@@ -1054,7 +1063,7 @@
             const btn = document.getElementById('wa-member-btn');
             const keperluanEl = document.getElementById('keperluan-input');
             if (!found || !btn) return;
-            const keperluan = keperluanEl ? keperluanEl.value.trim() : '';
+            const keperluan = (keperluanEl?.value || '').trim();
             btn.href = buildMemberWAUrl(found, keperluan);
         }
 
@@ -1080,7 +1089,7 @@
             const found = window.currentFoundMember;
             if (!found) return;
             const keperluanEl = document.getElementById('keperluan-input');
-            const keperluan = keperluanEl ? keperluanEl.value.trim() : '';
+            const keperluan = (keperluanEl?.value || '').trim();
             copyToClipboard(
                 buildMemberMessage(found, keperluan),
                 'Membuka WhatsApp & pesan disalin!',
@@ -1253,7 +1262,7 @@
                 const pageUrl = window.location.href.split('#')[0].split('?')[0];
                 const manifest = {
                     id: pageUrl,
-                    name: 'Cek Plat Mobil Member FOBA',
+                    name: 'Cek Plat Parkir Member FOBA',
                     short_name: 'Cek Plat FOBA',
                     start_url: pageUrl,
                     scope: pageUrl.substring(0, pageUrl.lastIndexOf('/') + 1),
