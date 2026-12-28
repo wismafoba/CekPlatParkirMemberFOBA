@@ -99,14 +99,14 @@
         }
     </style>
 </head>
-<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden transition-colors duration-200">
+<body class="bg-gradient-to-b from-slate-50 via-slate-100 to-slate-200/70 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden transition-colors duration-200">
 
     <!-- Header & Navigasi Utama -->
-    <header class="bg-[#1554A1] dark:bg-slate-900 text-white shadow-md sticky top-0 z-30 border-b border-transparent dark:border-slate-800 transition-colors duration-200">
+    <header class="bg-gradient-to-r from-[#104382] via-[#1554A1] to-[#1E6BC8] dark:from-slate-900/95 dark:via-slate-900/95 dark:to-slate-900/95 backdrop-blur-md text-white shadow-lg shadow-blue-950/15 dark:shadow-black/30 sticky top-0 z-30 border-b border-white/10 dark:border-slate-800/80 transition-colors duration-200">
         <div class="max-w-4xl mx-auto px-4 py-3.5 sm:py-4 flex items-center justify-between gap-3">
             <!-- Brand / Logo -->
             <div class="flex items-center gap-3 min-w-0">
-                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white p-0.5 shadow-sm shrink-0 overflow-hidden flex items-center justify-center border border-white/40 dark:border-slate-700">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white p-0.5 shadow-md ring-2 ring-white/30 dark:ring-slate-700/80 shrink-0 overflow-hidden flex items-center justify-center">
                     <!-- Logo PNG Kabinet Progresif Wisma FOBA -->
                     <img
                         src="https://drive.google.com/thumbnail?id=110nbXN8PLG4TQmGhneXhHttl76kuvmDo&sz=w256"
@@ -120,7 +120,7 @@
                     >
                 </div>
                 <div class="min-w-0">
-                    <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-snug truncate">Cek Plat Mobil Member FOBA</h1>
+                    <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-snug truncate drop-shadow-sm">Cek Plat Mobil Member FOBA</h1>
                 </div>
             </div>
 
@@ -131,7 +131,7 @@
                     id="install-pwa-btn"
                     onclick="installPWA()"
                     aria-label="Pasang ke Layar Utama"
-                    class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-white/20 dark:border-slate-700 text-xs font-bold transition-all"
+                    class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-white border border-white/25 dark:border-slate-700 text-xs font-bold shadow-sm backdrop-blur-sm transition-all active:scale-95"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -144,7 +144,7 @@
                     id="theme-toggle"
                     onclick="toggleTheme()"
                     aria-label="Ganti Mode Gelap / Terang"
-                    class="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-white/20 dark:border-slate-700 transition-all"
+                    class="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-white border border-white/25 dark:border-slate-700 shadow-sm backdrop-blur-sm transition-all active:scale-95"
                 >
                     <!-- Ikon Bulan (tampil saat Light Mode) -->
                     <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -160,7 +160,7 @@
     </header>
 
     <!-- Area Konten Utama -->
-    <main class="flex-grow max-w-4xl w-full mx-auto px-4 pt-6 sm:pt-8 pb-24 sm:pb-20 relative">
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 pt-3 sm:pt-4 pb-24 sm:pb-20 relative">
 
         <!-- Notifikasi Toast / Message Box (Pengganti alert) -->
         <div id="toast-container" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
@@ -173,40 +173,40 @@
         <!-- ========================================= -->
         <!-- SECTION 1: HALAMAN UTAMA CEK PLAT NOMOR   -->
         <!-- ========================================= -->
-        <section id="view-check" class="relative z-10 max-w-lg mx-auto space-y-5">
-            <!-- Pop-up / Banner Teks Berjalan di atas Nomor Plat Kendaraan -->
-            <div class="marquee-wrapper overflow-hidden rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700/70 px-3 py-2.5 shadow-sm flex items-center gap-2.5">
-                <span class="inline-flex items-center justify-center shrink-0 text-amber-600 dark:text-amber-400">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:h-7 sm:w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <section id="view-check" class="relative z-10 max-w-lg mx-auto space-y-2.5 sm:space-y-3">
+            <!-- Pop-up / Banner Teks Berjalan (Fit & Minimalis) -->
+            <div class="marquee-wrapper overflow-hidden rounded-full bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/50 px-3 py-1.5 shadow-sm flex items-center gap-2 backdrop-blur-sm">
+                <span class="inline-flex items-center justify-center shrink-0 w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-600 dark:text-amber-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                     </svg>
                 </span>
                 <div class="overflow-hidden flex-1">
-                    <div class="marquee-track text-xs sm:text-sm font-semibold text-amber-900 dark:text-amber-200">
-                        <span class="whitespace-nowrap pr-12">Pengumuman: Apabila menemukan unit kendaraan yang tidak terdaftar di area parkir Wisma FOBA, mohon segera laporkan kepada Pengurus.</span>
-                        <span class="whitespace-nowrap pr-12" aria-hidden="true">Pengumuman: Apabila menemukan unit kendaraan yang tidak terdaftar di area parkir Wisma FOBA, mohon segera laporkan kepada Pengurus.</span>
+                    <div class="marquee-track text-[11px] sm:text-xs font-medium text-amber-900 dark:text-amber-200">
+                        <span class="whitespace-nowrap pr-10">Pengumuman: Apabila menemukan unit kendaraan yang tidak terdaftar di area parkir Wisma FOBA, mohon segera laporkan kepada Pengurus.</span>
+                        <span class="whitespace-nowrap pr-10" aria-hidden="true">Pengumuman: Apabila menemukan unit kendaraan yang tidak terdaftar di area parkir Wisma FOBA, mohon segera laporkan kepada Pengurus.</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Kartu Pencarian (Gaya Bersih 3 Kolom) -->
-            <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 transition-colors duration-200">
+            <!-- Kartu Pencarian (Gaya Modern Bersih) -->
+            <div class="relative overflow-hidden bg-white/95 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl shadow-xl shadow-slate-900/5 dark:shadow-black/40 border border-slate-200/80 dark:border-slate-800/80 p-5 sm:p-7 transition-colors duration-200">
                 <div class="relative z-10 mb-5">
-                    <h2 class="text-lg sm:text-xl font-bold text-[#1554A1] dark:text-blue-400">Nomor Plat Kendaraan</h2>
+                    <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-[#1554A1] dark:text-blue-400">Nomor Plat Kendaraan</h2>
                     <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed text-justify">
                         Ketik nomor plat dengan atau tanpa spasi (huruf besar maupun kecil bebas).
                     </p>
-                    <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-[10px] sm:text-xs text-slate-600 dark:text-slate-400">
+                    <div class="mt-3 flex flex-wrap items-center gap-1.5 text-[10px] sm:text-xs text-slate-600 dark:text-slate-400">
                         <span class="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap shrink-0">Contoh:</span>
-                        <span class="px-1.5 sm:px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0">BK 1234 FBA</span>
-                        <span class="px-1.5 sm:px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0">bk1234fba</span>
-                        <span class="px-1.5 sm:px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0">BK-1234-FBA</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700/80 font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0">BK 1234 FBA</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700/80 font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0">bk1234fba</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700/80 font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0">BK-1234-FBA</span>
                     </div>
                 </div>
 
                 <form id="check-form" onsubmit="handleCheckPlate(event)" class="relative z-10 space-y-4">
                     <div class="relative">
-                        <label for="plate-input" class="absolute -top-2.5 left-3 px-1.5 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-600 dark:text-slate-300 z-10">
+                        <label for="plate-input" class="absolute -top-2.5 left-3.5 px-1.5 bg-white dark:bg-slate-900 rounded text-[11px] font-bold tracking-wide text-[#1554A1] dark:text-blue-400 z-10">
                             Nomor Plat
                         </label>
                         <input
@@ -216,7 +216,7 @@
                             placeholder="B 1234 ABC"
                             autocomplete="off"
                             autocapitalize="characters"
-                            class="w-full text-center text-lg sm:text-xl font-bold tracking-wider uppercase text-slate-800 dark:text-white bg-white dark:bg-slate-800/70 border border-slate-300 dark:border-slate-600 focus:border-[#1554A1] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#1554A1]/15 rounded-lg px-11 py-3.5 outline-none transition placeholder:text-slate-400"
+                            class="w-full text-center text-lg sm:text-xl font-extrabold tracking-widest uppercase text-slate-800 dark:text-white bg-slate-50/70 dark:bg-slate-800/60 border border-slate-300/90 dark:border-slate-600/80 focus:border-[#1554A1] dark:focus:border-blue-400 focus:ring-4 focus:ring-[#1554A1]/15 dark:focus:ring-blue-500/20 rounded-2xl px-11 py-4 outline-none transition-all placeholder:text-slate-400 placeholder:font-semibold shadow-inner shadow-slate-900/5"
                         >
                         <!-- Tombol Reset / Hapus Teks (X) -->
                         <button
@@ -224,7 +224,7 @@
                             id="clear-plate-btn"
                             onclick="clearPlateInput()"
                             aria-label="Hapus nomor plat"
-                            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-700 transition-colors"
+                            class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-700 transition-colors"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -232,15 +232,15 @@
                         </button>
                     </div>
 
-                    <button type="submit" class="w-full bg-[#1C64B8] hover:bg-[#1554A1] dark:bg-blue-600 dark:hover:bg-blue-500 active:scale-[0.99] text-white font-bold text-sm sm:text-base tracking-wide py-3.5 rounded-lg shadow-sm transition-all uppercase">
+                    <button type="submit" class="w-full bg-gradient-to-r from-[#1554A1] via-[#1C64B8] to-[#2575D0] hover:from-[#104382] hover:to-[#1C64B8] dark:from-blue-600 dark:to-blue-500 dark:hover:from-blue-500 dark:hover:to-blue-400 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base tracking-wider py-3.5 rounded-2xl shadow-lg shadow-blue-900/20 dark:shadow-blue-950/40 transition-all uppercase">
                         Cek Plat
                     </button>
 
-                    <div class="flex justify-center pt-0.5">
+                    <div class="flex justify-center pt-1">
                         <button
                             type="button"
                             onclick="openTempReportModal()"
-                            class="inline-flex items-center justify-center gap-1.5 bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/50 dark:hover:bg-blue-900/60 text-[#1554A1] dark:text-blue-300 border border-blue-300/80 dark:border-blue-700/70 font-semibold text-xs py-1.5 px-3 rounded-full transition-all active:scale-95 shadow-sm"
+                            class="inline-flex items-center justify-center gap-1.5 bg-blue-50/90 hover:bg-blue-100 dark:bg-blue-950/50 dark:hover:bg-blue-900/60 text-[#1554A1] dark:text-blue-300 border border-blue-200/90 dark:border-blue-700/60 font-semibold text-xs py-2 px-3.5 rounded-full transition-all active:scale-95 shadow-sm"
                         >
                             <span class="relative inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#1C64B8] dark:bg-blue-500 text-white shrink-0">
                                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-50"></span>
@@ -262,17 +262,17 @@
     </main>
 
     <!-- Footer Sederhana -->
-    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 mt-auto transition-colors duration-200">
-        <div class="max-w-4xl mx-auto px-4 text-center text-xs text-slate-600 dark:text-slate-400 font-medium">
+    <footer class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80 py-4 mt-auto transition-colors duration-200">
+        <div class="max-w-4xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400 font-semibold tracking-wide">
             Pengurus Wisma FOBA 2027-2029
         </div>
     </footer>
 
     <!-- Modal Pop-up Himbauan Awal (Muncul 1x saat pertama kali buka web) -->
-    <div id="welcome-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="if (event.target === this) closeWelcomeModal()">
-        <div class="animate-result w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+    <div id="welcome-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-md" onclick="if (event.target === this) closeWelcomeModal()">
+        <div class="animate-result w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-700/80 overflow-hidden">
             <!-- Header Himbauan -->
-            <div class="bg-[#1554A1] dark:bg-slate-800 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
+            <div class="bg-gradient-to-r from-[#104382] via-[#1554A1] to-[#1E6BC8] dark:from-slate-800 dark:to-slate-800/90 px-5 py-4 flex items-center justify-between gap-2 text-white">
                 <div class="flex items-center gap-2.5">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 sm:h-8 sm:w-8 text-amber-300 shrink-0 animate-warning" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -320,17 +320,17 @@
     </div>
 
     <!-- Modal Form Lapor Tamu / Mobil Sementara -->
-    <div id="temp-report-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="if (event.target === this) closeTempReportModal()">
-        <div class="animate-result w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+    <div id="temp-report-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-md" onclick="if (event.target === this) closeTempReportModal()">
+        <div class="animate-result w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-700/80 overflow-hidden">
             <!-- Header Modal -->
-            <div class="bg-amber-600 dark:bg-amber-700 px-5 py-3.5 flex items-center justify-between gap-2 text-white">
+            <div class="bg-gradient-to-r from-[#104382] via-[#1554A1] to-[#1E6BC8] dark:from-blue-700 dark:to-blue-600 px-5 py-4 flex items-center justify-between gap-2 text-white">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M3 11l1.5-4.5A2 2 0 016.4 5h11.2a2 2 0 011.9 1.5L21 11M3 11h18v6a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H6v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-6z" />
                     </svg>
                     <div class="min-w-0">
                         <h3 class="text-sm sm:text-base font-extrabold leading-tight truncate">Lapor Tamu / Mobil Sementara</h3>
-                        <p class="text-[11px] text-amber-100">Terkirim ke WA Ketua Keamanan</p>
+                        <p class="text-[11px] text-blue-100">Terkirim ke WA Ketua Keamanan</p>
                     </div>
                 </div>
                 <button
@@ -356,7 +356,7 @@
                         placeholder="Contoh: BL 1234 XX"
                         autocapitalize="characters"
                         oninput="this.value = this.value.toUpperCase(); updateTempReportWALink();"
-                        class="w-full h-[42px] px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-sm font-bold uppercase text-slate-800 dark:text-white outline-none transition"
+                        class="w-full h-[42px] px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:border-[#1554A1] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#1554A1]/20 text-sm font-bold uppercase text-slate-800 dark:text-white outline-none transition"
                     >
                 </div>
 
@@ -368,7 +368,7 @@
                             id="temp-vehicle"
                             placeholder="Avanza Hitam"
                             oninput="updateTempReportWALink()"
-                            class="w-full h-[42px] px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-sm text-slate-800 dark:text-white outline-none transition"
+                            class="w-full h-[42px] px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:border-[#1554A1] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#1554A1]/20 text-sm text-slate-800 dark:text-white outline-none transition"
                         >
                     </div>
                     <div class="min-w-0">
@@ -378,7 +378,7 @@
                             id="temp-until-date"
                             onchange="updateTempReportWALink()"
                             oninput="updateTempReportWALink()"
-                            class="w-full h-[42px] min-w-0 max-w-full px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-sm text-slate-800 dark:text-white outline-none transition"
+                            class="w-full h-[42px] min-w-0 max-w-full px-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:border-[#1554A1] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#1554A1]/20 text-sm text-slate-800 dark:text-white outline-none transition"
                         >
                     </div>
                 </div>
@@ -390,7 +390,7 @@
                         rows="2"
                         placeholder="Contoh: Tamu kamar 102 / antar barang..."
                         oninput="updateTempReportWALink()"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 text-sm text-slate-800 dark:text-white outline-none transition resize-none"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:border-[#1554A1] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#1554A1]/20 text-sm text-slate-800 dark:text-white outline-none transition resize-none"
                     ></textarea>
                 </div>
 
@@ -563,6 +563,24 @@
                     if (!cleanPlate) continue;
 
                     const rawStatus = statusIdx >= 0 ? (row[statusIdx] || '') : '';
+                    const upperStatus = rawStatus.toUpperCase();
+
+                    // Lewati / hapus dari daftar jika status menunjukkan nonaktif / diberhentikan / ex member
+                    const isInactiveStatus = [
+                        'DIBERHENTIKAN',
+                        'BERHENTI',
+                        'EX MEMBER',
+                        'EX-MEMBER',
+                        'EXMEMBER',
+                        'NONAKTIF',
+                        'NON AKTIF',
+                        'TIDAK AKTIF',
+                        'KELUAR',
+                        'DICABUT',
+                        'BANNED'
+                    ].some(keyword => upperStatus.includes(keyword));
+                    if (isInactiveStatus) continue;
+
                     const name = nameIdx >= 0 ? (row[nameIdx] || '-') : '-';
                     const type = typeIdx >= 0 ? (row[typeIdx] || '-') : '-';
                     const color = colorIdx >= 0 ? (row[colorIdx] || '-') : '-';
@@ -751,21 +769,26 @@
         const clearPlateBtn = document.getElementById('clear-plate-btn');
 
         // Otomatis uppercase saat mengetik & atur visibilitas tombol X
-        plateInputEl.addEventListener('input', () => {
-            plateInputEl.value = plateInputEl.value.toUpperCase();
-            clearPlateBtn.classList.toggle('hidden', plateInputEl.value.length === 0);
-        });
+        if (plateInputEl && clearPlateBtn) {
+            plateInputEl.addEventListener('input', () => {
+                plateInputEl.value = plateInputEl.value.toUpperCase();
+                clearPlateBtn.classList.toggle('hidden', plateInputEl.value.length === 0);
+            });
+        }
 
         /** Hapus isi input plat nomor & sembunyikan hasil pencarian */
         function clearPlateInput() {
+            if (!plateInputEl) return;
             plateInputEl.value = '';
-            clearPlateBtn.classList.add('hidden');
-            document.getElementById('result-container').classList.add('hidden');
+            if (clearPlateBtn) clearPlateBtn.classList.add('hidden');
+            const resultEl = document.getElementById('result-container');
+            if (resultEl) resultEl.classList.add('hidden');
             plateInputEl.focus();
         }
 
         function handleCheckPlate(e) {
             e.preventDefault();
+            if (!plateInputEl) return;
             const rawPlate = plateInputEl.value.trim();
 
             if (!normalizePlate(rawPlate)) {
@@ -784,6 +807,7 @@
             const target = normalizePlate(inputPlate);
             const found = members.find(m => normalizePlate(m.plate) === target);
             const container = document.getElementById('result-container');
+            if (!container) return;
 
             container.classList.remove('hidden');
 
@@ -1119,7 +1143,7 @@
             if (!modal) return;
 
             // Otomatis isi plat jika sudah diketik di kolom pencarian
-            if (tempPlate && plateInputEl.value.trim()) {
+            if (tempPlate && plateInputEl && plateInputEl.value.trim()) {
                 tempPlate.value = plateInputEl.value.trim().toUpperCase();
             }
             // Default tanggal hari ini
@@ -1207,7 +1231,7 @@
         function handleTempReportWAClick(e) {
             const plateEl = document.getElementById('temp-plate');
             const plate = (plateEl?.value || '').trim().toUpperCase();
-            if (!plate) {
+            if (!normalizePlate(plate)) {
                 e.preventDefault();
                 showToast('Nomor plat kendaraan wajib diisi.', false);
                 if (plateEl) plateEl.focus();
